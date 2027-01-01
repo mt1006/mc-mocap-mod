@@ -4,11 +4,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ItemSteerable;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PlayerRideable;
+import net.minecraft.world.entity.animal.happyghast.HappyGhast;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.vehicle.boat.Boat;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.minecart.Minecart;
 import net.mt1006.mocap.api.v1.io.CommandOutput;
@@ -251,7 +253,7 @@ public class EntityFilter implements MocapEntityFilter
 
 	private enum Group
 	{
-		VEHICLES(List.of(PlayerRideable.class, Minecart.class, Boat.class)),
+		VEHICLES(List.of(PlayerRideable.class, ItemSteerable.class, HappyGhast.class, Minecart.class, AbstractBoat.class)),
 		PROJECTILES(List.of(Projectile.class)),
 		ITEMS(List.of(ItemEntity.class)),
 		MOBS(List.of(Mob.class)),
