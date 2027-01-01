@@ -9,7 +9,7 @@ import net.minecraft.world.entity.animal.equine.Horse;
 import net.minecraft.world.entity.animal.equine.Llama;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import net.minecraft.world.entity.vehicle.boat.Boat;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -60,7 +60,7 @@ public class SetNonPlayerEntityData implements MocapStateAction
 
 			return new SetNonPlayerEntityData(flag1, flag2, byte1, int1, null, null, null);
 		}
-		else if (entity instanceof Boat boat)
+		else if (entity instanceof AbstractBoat boat)
 		{
 			return new SetNonPlayerEntityData(
 					boat.getPaddleState(0),
@@ -180,7 +180,7 @@ public class SetNonPlayerEntityData implements MocapStateAction
 
 			if (entity instanceof Llama) { ((LlamaFields)entity).callSetVariant(Llama.Variant.byId(int1 != null ? int1 : 0)); }
 		}
-		else if (entity instanceof Boat boat)
+		else if (entity instanceof AbstractBoat boat)
 		{
 			if (int1 == null || int2 == null || int3 == null || float1 == null) { return Result.ERROR; }
 			boat.setPaddleState(flag1, flag2);
